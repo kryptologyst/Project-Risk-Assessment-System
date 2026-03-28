@@ -1,0 +1,80 @@
+# Project Risk Assessment Configuration
+
+# Data generation parameters
+data:
+  n_projects: 50
+  n_historical: 200
+  project_complexity_distribution:
+    low: 0.3
+    medium: 0.5
+    high: 0.2
+
+# Risk assessment parameters
+risk_assessment:
+  default_n_simulations: 10000
+  correlation_strength: 0.3
+  risk_threshold: 0.6
+  high_risk_threshold: 0.8
+
+# Monte Carlo simulation
+monte_carlo:
+  min_simulations: 1000
+  max_simulations: 100000
+  default_simulations: 10000
+  confidence_levels: [0.05, 0.25, 0.5, 0.75, 0.95]
+
+# Mitigation optimization
+mitigation:
+  default_budget: 100000
+  min_budget: 0
+  max_budget: 1000000
+  optimization_methods: [greedy, linear_programming]
+  cost_effectiveness_threshold: 0.1
+
+# Visualization
+visualization:
+  default_figsize: [12, 8]
+  dpi: 300
+  color_scheme: RdYlBu_r
+  plot_styles: [seaborn-v0_8]
+
+# Evaluation metrics
+evaluation:
+  primary_metrics: [f1_score, roc_auc, mae, mape, r2]
+  business_kpis: [risk_identification_rate, avg_risk_score, high_risk_percentage]
+  validation_thresholds:
+    f1_score_min: 0.7
+    mape_max: 20.0
+    r2_min: 0.5
+
+# Model parameters
+models:
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    random_state: 42
+  
+  monte_carlo:
+    random_state: 42
+    correlation_method: pearson
+
+# File paths
+paths:
+  data_dir: data/
+  models_dir: assets/models/
+  plots_dir: assets/plots/
+  logs_dir: logs/
+  configs_dir: configs/
+
+# Logging
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/risk_assessment.log
+
+# Security and compliance
+compliance:
+  anonymize_data: true
+  hash_sensitive_fields: true
+  retention_days: 365
+  audit_logging: true
